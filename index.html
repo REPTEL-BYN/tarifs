@@ -58,7 +58,8 @@ var running=false;
 async function check(){
  if(running||!code||navigator.onLine===false)return;running=true;
  try{var e=await fetchE();var best=pending||cur;if(best&&!(e.v>best.v))return;
-  var h=await decrypt(e,code);pending={v:e.v,html:h};ls('em-web',JSON.stringify(pending));
+  var h;try{h=await decrypt(e,code)}catch(x){code=null;ls('em-code',null);ls('em-web',null);cur=null;pending=null;f.hidden=true;f.removeAttribute('srcdoc');maj.hidden=true;document.getElementById('err').textContent='Le code a changé. Entrez le nouveau code.';lock.hidden=false;return}
+  pending={v:e.v,html:h};ls('em-web',JSON.stringify(pending));
   if(!cur||!busy())swap();else maj.hidden=false;
  }catch(x){}finally{running=false}
 }
